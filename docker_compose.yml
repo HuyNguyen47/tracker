@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: shared-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: my-secret-pw
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./backup.sql:/docker-entrypoint-initdb.d/Dump20261204.sql
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
